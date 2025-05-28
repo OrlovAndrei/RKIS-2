@@ -8,13 +8,22 @@ public static class ExtensionsTask
 {
 	/// <summary>
 	/// Медиана списка из нечетного количества элементов — это серединный элемент списка после сортировки.
-	/// Медиана списка из четного количества элементов — это среднее арифметическое 
+	/// Медиана списка из четного количества элементов — это среднее арифметическое
     /// двух серединных элементов списка после сортировки.
 	/// </summary>
 	/// <exception cref="InvalidOperationException">Если последовательность не содержит элементов</exception>
 	public static double GetMedian(this IEnumerable<double> items)
 	{
-		throw new NotImplementedException();
+		var list = items.OrderBy(x => x).ToList();
+		if (!list.Any())
+			throw new InvalidOperationException("Последовательность не содержит элементов");
+
+		int count = list.Count;
+		int mid = count / 2;
+
+		if (count % 2 == 0)
+			return (list[mid - 1] + list[mid]) / 2;
+		return list[mid];
 	}
 
 	/// <returns>
@@ -23,6 +32,15 @@ public static class ExtensionsTask
 	/// </returns>
 	public static IEnumerable<(T First, T Second)> GetBigrams<T>(this IEnumerable<T> items)
 	{
-		throw new NotImplementedException();
+		T previous = default;
+		bool isFirst = true;
+
+		foreach (var item in items)
+		{
+			if (!isFirst)
+				yield return (previous, item);
+			previous = item;
+			isFirst = false;
+		}
 	}
 }
